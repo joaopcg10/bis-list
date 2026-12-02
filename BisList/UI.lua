@@ -13,6 +13,8 @@ local TABS = {
 	{ key = "bis", label = "BiS List", columns = { "RANK", "ITEM", "SOURCE", "STATUS" } },
 	{ key = "dungeons", label = "Dungeons", columns = { "RANK", "ITEM", "SLOT", "DROP CHANCE" } },
 	{ key = "quests", label = "Quests", columns = { "RANK", "ITEM", "SLOT", "" } },
+	{ key = "rep", label = "Reputation", columns = { "RANK", "ITEM", "SLOT", "STANDING" } },
+	{ key = "craft", label = "Crafted", columns = { "RANK", "ITEM", "SLOT", "PRICE" } },
 	{ key = "boe", label = "BoE Items", columns = { "RANK", "ITEM", "SLOT", "PRICE" } },
 }
 -- Column x offsets and widths for item rows.
@@ -357,6 +359,36 @@ local function ItemRow(opt, extra)
 	return d
 end
 
+-- Folding: every group header can be collapsed. State is kept per character and per tab.
+local function IsOpen(name, default)
+	local db = BisListCharDB
+	db.collapseAll = db.collapseAll or {}
+	local state = db.collapsed[activeTab .. ":" .. name]
+	if state ~= nil then return not state end
+	local all = db.collapseAll[activeTab]
+	if all ~= nil then return not all end
+	return default
+end
+
+-- Returns the +/- prefix for a header and the function that flips it.
+local function Fold(name, open)
+	return "|cffffffff" .. (open and "-" or "+") .. "|r  ", function()
+		BisListCharDB.collapsed[activeTab .. ":" .. name] = open
+		ns.Fire()
+	end
+end
+
+local function SetAllCollapsed(collapse)
+	local db = BisListCharDB
+	db.collapseAll = db.collapseAll or {}
+	db.collapseAll[activeTab] = collapse
+	local prefix = activeTab .. ":"
+	for key in pairs(db.collapsed) do
+		if key:sub(1, #prefix) == prefix then db.collapsed[key] = nil end
+	end
+	ns.Fire()
+end
+
 local function BuildBisRows(spec, out)
 	local hideOwned = BisListCharDB.hideDone
 	for _, slot in ipairs(spec.slots) do
@@ -367,13 +399,16 @@ local function BuildBisRows(spec, out)
 		end
 		local done = needed == 0
 		if not (hideOwned and done) then
+			local open = IsOpen(slot.k, true)
+			local prefix, toggle = Fold(slot.k, open)
 			out[#out + 1] = {
 				header = true,
-				c1 = slot.l,
+				c1 = prefix .. slot.l,
 				c4 = done and (CHECK .. " |cff40ff40done|r") or ("|cffd0d0d0" .. needed .. " upgrade" .. (needed == 1 and "" or "s") .. " left|r"),
+				toggle = toggle,
 			}
 			for _, opt in ipairs(slot.o) do
-				if not (hideOwned and not opt.need and not opt.have) then
+				if open and not (hideOwned and not opt.need and not opt.have) then
 					local status = ""
 					if opt.have then
 						status = CHECK .. " |cff40ff40have|r"
@@ -393,23 +428,20 @@ end
 
 local function BuildDungeonRows(spec, out)
 	local dungeons = ns.BuildDungeons(spec)
-	local collapsed = BisListCharDB.collapsed
 	if #dungeons == 0 then
 		out[#out + 1] = { sub = true, c1 = "Nothing left to farm in dungeons for this list." }
 	end
 	local top = dungeons[1] and dungeons[1].score or 1
 	if top <= 0 then top = 1 end
 	for rank, dungeon in ipairs(dungeons) do
-		local open = collapsed[dungeon.name] == false or (collapsed[dungeon.name] == nil and rank == 1)
+		local open = IsOpen(dungeon.name, rank == 1)
+		local prefix, toggle = Fold(dungeon.name, open)
 		out[#out + 1] = {
 			header = true,
 			bar = dungeon.score / top,
-			c1 = ("|cffffffff%s|r  %d. %s"):format(open and "-" or "+", rank, dungeon.name),
+			c1 = ("%s%d. %s"):format(prefix, rank, dungeon.name),
 			c4 = ("|cffd0d0d0%d item%s|r   |cffffd100%.2f|r"):format(dungeon.count, dungeon.count == 1 and "" or "s", dungeon.score),
-			toggle = function()
-				if open then collapsed[dungeon.name] = true else collapsed[dungeon.name] = false end
-				ns.Fire()
-			end,
+			toggle = toggle,
 		}
 		if open then
 			for _, boss in ipairs(dungeon.bosses) do
@@ -437,13 +469,16 @@ local function BuildQuestRows(spec, out)
 	local top = quests[1] and quests[1].score or 1
 	if top <= 0 then top = 1 end
 	for _, quest in ipairs(quests) do
+		local open = IsOpen(quest.name, true)
+		local prefix, toggle = Fold(quest.name, open)
 		out[#out + 1] = {
 			header = true,
 			bar = quest.score / top,
-			c1 = quest.name .. (quest.area and ("  |cffb0b0b0" .. quest.area .. "|r") or ""),
+			c1 = prefix .. quest.name .. (quest.area and ("  |cffb0b0b0" .. quest.area .. "|r") or ""),
 			c4 = ("|cffd0d0d0%d item%s|r"):format(#quest.items, #quest.items == 1 and "" or "s"),
+			toggle = toggle,
 		}
-		for _, entry in ipairs(quest.items) do
+		for _, entry in ipairs(open and quest.items or {}) do
 			local detail = entry.opt.s.x
 			out[#out + 1] = ItemRow(entry.opt, {
 				c3 = "|cffd0d0d0" .. entry.slot.l .. "|r" .. ((detail and detail ~= quest.name) and ("  |cff909090" .. detail .. "|r") or ""),
@@ -454,17 +489,92 @@ local function BuildQuestRows(spec, out)
 	return "Quest rewards you still need that are not dungeon quests. Dungeon quests are on the Dungeons tab."
 end
 
+local STANDING_COLOR = { Exalted = "ff00ffcc", Revered = "ff00ff88", Honored = "ff00ff00", Friendly = "ff80ff00" }
+
+-- Shared layout for the Reputation and Crafted tabs: a header per group, item rows below.
+local function BuildGroupRows(out, groups, emptyText, rightText)
+	if #groups == 0 then
+		out[#out + 1] = { sub = true, c1 = emptyText }
+	end
+	local top = groups[1] and groups[1].score or 1
+	if top <= 0 then top = 1 end
+	for _, group in ipairs(groups) do
+		local open = IsOpen(group.name, true)
+		local prefix, toggle = Fold(group.name, open)
+		out[#out + 1] = {
+			header = true,
+			bar = group.score / top,
+			c1 = prefix .. group.name,
+			c4 = ("|cffd0d0d0%d item%s|r"):format(#group.items, #group.items == 1 and "" or "s"),
+			toggle = toggle,
+		}
+		for _, entry in ipairs(open and group.items or {}) do
+			out[#out + 1] = ItemRow(entry.opt, {
+				c3 = "|cffd0d0d0" .. entry.slot.l .. "|r",
+				c4 = rightText(entry.opt),
+			})
+		end
+	end
+end
+
+local function BuildRepRows(spec, out)
+	local groups = ns.BuildGroups(spec, "rep", function(src) return src.f end, "Other reputation")
+	BuildGroupRows(out, groups, "No reputation rewards left to get for this list.", function(opt)
+		local standing = opt.s.st
+		if not standing then return "" end
+		return "|c" .. (STANDING_COLOR[standing] or "ffffffff") .. standing .. "|r"
+	end)
+	return "Items sold by a faction once you reach the listed standing. Hover an item for Wowhead's full note."
+end
+
+local function BuildCraftRows(spec, out)
+	local groups = ns.BuildGroups(spec, "craft", function(src) return src.p end, "Other professions")
+	BuildGroupRows(out, groups, "No crafted items left to get for this list.", function(opt)
+		if not ns.IsBoE(opt) then return "|cff808080bind on pickup|r" end
+		if not ns.HasTSM() then return "|cff66ccffBoE|r" end
+		return ns.FormatMoney((ns.GetPrice(opt.i[1])))
+	end)
+	return "Crafted items, by profession. Bind-on-pickup ones need the profession yourself; BoE ones show the TSM price."
+end
+
 local function BuildBoeRows(spec, out)
 	local list = ns.BuildBoE(spec)
 	if #list == 0 then
 		out[#out + 1] = { sub = true, c1 = "No BoE upgrades left in this list (or item data is still loading)." }
 	end
 	local bestPerSlot, total, missing = {}, 0, 0
+	-- Group by slot (list order is best tier first, then cheapest, and is kept inside each group).
+	local bySlot, slotOrder = {}, {}
 	for _, entry in ipairs(list) do
-		out[#out + 1] = ItemRow(entry.opt, {
+		if not bySlot[entry.slot] then
+			bySlot[entry.slot] = {}
+			slotOrder[#slotOrder + 1] = entry.slot
+		end
+		table.insert(bySlot[entry.slot], entry)
+	end
+	local open = true
+	local ordered = {}
+	for _, slot in ipairs(spec.slots) do
+		for _, entry in ipairs(bySlot[slot] or {}) do ordered[#ordered + 1] = entry end
+	end
+	local lastSlot
+	for _, entry in ipairs(ordered) do
+		if entry.slot ~= lastSlot then
+			lastSlot = entry.slot
+			open = IsOpen(entry.slot.k, true)
+			local prefix, toggle = Fold(entry.slot.k, open)
+			local count = #bySlot[entry.slot]
+			out[#out + 1] = {
+				header = true,
+				c1 = prefix .. entry.slot.l,
+				c4 = ("|cffd0d0d0%d item%s|r"):format(count, count == 1 and "" or "s"),
+				toggle = toggle,
+			}
+		end
+		if open then out[#out + 1] = ItemRow(entry.opt, {
 			c3 = "|cffd0d0d0" .. entry.slot.l .. "|r  |c" .. (KIND_COLOR[entry.opt.s.k] or "ffaaaaaa") .. (ns.KIND_LABEL[entry.opt.s.k] or "") .. "|r",
 			c4 = ns.HasTSM() and ns.FormatMoney(entry.price) or "|cff808080TSM missing|r",
-		})
+		}) end
 		-- Cheapest top-tier BoE per slot, for the footer total.
 		local best = bestPerSlot[entry.slot]
 		if not best or entry.opt.t < best.opt.t or (entry.opt.t == best.opt.t and entry.price and (not best.price or entry.price < best.price)) then
@@ -531,6 +641,10 @@ local function Refresh()
 		note = BuildDungeonRows(spec, out)
 	elseif activeTab == "quests" then
 		note = BuildQuestRows(spec, out)
+	elseif activeTab == "rep" then
+		note = BuildRepRows(spec, out)
+	elseif activeTab == "craft" then
+		note = BuildCraftRows(spec, out)
 	else
 		note = BuildBoeRows(spec, out)
 	end
@@ -539,6 +653,8 @@ local function Refresh()
 	content:SetHeight(math.max(1, #out * ROW_HEIGHT))
 	footer:SetText(note or "")
 	main.source:SetText("Wowhead, exported " .. (spec.exported or "?"))
+	local allCollapsed = BisListCharDB.collapseAll and BisListCharDB.collapseAll[activeTab]
+	main.foldButton.label:SetText(allCollapsed and "Expand all" or "Collapse all")
 end
 
 -- ---------------------------------------------------------------------------
@@ -679,8 +795,8 @@ local function CreateMain()
 	main.tabs = {}
 	for i, info in ipairs(TABS) do
 		local tab = CreateFrame("Button", nil, main)
-		tab:SetSize(120, 26)
-		tab:SetPoint("TOPLEFT", 12 + (i - 1) * 124, -80)
+		tab:SetSize(100, 26)
+		tab:SetPoint("TOPLEFT", 12 + (i - 1) * 104, -80)
 		tab.bg = Fill(tab, "BACKGROUND", 0.13, 0.13, 0.17, 0)
 		tab.bg:SetAllPoints()
 		tab.label = tab:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -708,7 +824,15 @@ local function CreateMain()
 	tabLine:SetHeight(1)
 
 	main.source = main:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-	main.source:SetPoint("TOPRIGHT", -14, -88)
+	main.source:SetPoint("TOPRIGHT", -36, -13)
+
+	local foldButton = FlatButton(main, 96, 22, "Collapse all")
+	foldButton:SetPoint("TOPRIGHT", -14, -82)
+	foldButton:SetScript("OnClick", function()
+		local allCollapsed = BisListCharDB.collapseAll and BisListCharDB.collapseAll[activeTab]
+		SetAllCollapsed(not allCollapsed)
+	end)
+	main.foldButton = foldButton
 
 	-- Column labels
 	main.columnLabels = {}

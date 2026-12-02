@@ -125,6 +125,54 @@ DUNGEON_QUESTS = {
 
 PROFESSIONS = r"tailoring|blacksmithing|leatherworking|engineering|alchemy|enchanting|enchanters|jewelcrafting|pattern:|plans:|schematic:"
 
+PROFESSION_NAMES = ["Tailoring", "Blacksmithing", "Leatherworking", "Engineering", "Alchemy", "Enchanting", "Jewelcrafting"]
+# Alliance/Horde faction pairs appear in either order or under the battleground's name: show one label.
+FACTION_GROUPS = [
+    (r"stormpike|frostwolf|alterac valley", "Stormpike Guard / Frostwolf Clan (Alterac Valley)"),
+    (r"league of arathor|defilers|arathi basin", "League of Arathor / Defilers (Arathi Basin)"),
+    (r"silverwing|warsong", "Silverwing Sentinels / Warsong Outriders (Warsong Gulch)"),
+    (r"theramore expeditionary|darkspear raiders|darkspear islands",
+     "Theramore Expeditionary Force / Darkspear Raiders (Darkspear Islands)"),
+]
+RECIPE_PREFIX = {"plans:": "Blacksmithing", "schematic:": "Engineering", "formula:": "Enchanting"}
+NPC_FACTION = {}  # reputation vendor name -> faction names, learned from cells that link both
+
+
+def profession_for(kinds, text):
+    for _, name in kinds["skill"]:
+        if name in PROFESSION_NAMES:
+            return name
+    low = text.lower()
+    for name in PROFESSION_NAMES:
+        if name.lower() in low:
+            return name
+    if "enchanter" in low:
+        return "Enchanting"
+    for prefix, name in RECIPE_PREFIX.items():
+        if prefix in low:
+            return name
+    return None
+
+
+def faction_for(kinds, text):
+    """Returns (faction label, standing) for a reputation source."""
+    names = [n for _, n in kinds["faction"]]
+    if not names and kinds["npc"]:
+        names = NPC_FACTION.get(norm(kinds["npc"][0][1]), [])
+    standing = re.search(r"exalted|revered|honored|friendly", text, re.I)
+    if not names:
+        rest = re.sub(r"\(.*?\)|exalted|revered|honored|friendly|reputation|requires|vendor|\brep\b|\bwith\b|\bquartermaster\b|[\d:]",
+                      " ", text, flags=re.I)
+        rest = re.sub(r"[\s\-,/]+", " ", rest).strip()
+        names = [rest] if rest else []
+    label = " / ".join(dict.fromkeys(names)) or None
+    for pattern, group in FACTION_GROUPS:
+        if label and re.search(pattern, label, re.I):
+            label = group
+            break
+    return label, standing.group(0).title() if standing else None
+
+
 TIER_LABEL = {1: "BiS", 2: "Great", 3: "Good", 4: "Option"}
 
 
@@ -249,10 +297,11 @@ def classify_source(cell, item_names, boss_instance, item_info):
         kind = "quest"
     elif kinds["skill"] or kinds["spell"] or re.search(PROFESSIONS, low):
         kind = "craft"
+    elif kinds["faction"] or re.search(r"reputation|exalted|revered|honored", low) or (
+            kinds["npc"] and norm(kinds["npc"][0][1]) in NPC_FACTION):
+        kind = "rep"
     elif any(z in PVP_ZONES for z, _ in kinds["zone"]) or re.search(r"\bpvp\b|\brank \d|warsong|arathi basin|alterac valley", low):
         kind = "pvp"
-    elif kinds["faction"] or re.search(r"reputation|exalted|revered|honored", low):
-        kind = "rep"
     elif kinds["currency"] or re.search(r"vendor|sold by|\breals?\b|pix xizzix", low):
         kind = "vendor"
     elif re.search(r"world|boe|bind on equip", low):
@@ -271,6 +320,10 @@ def classify_source(cell, item_names, boss_instance, item_info):
         src["b"] = boss
     if kinds["quest"]:
         src["q"] = kinds["quest"][0][1]
+    if kind == "rep":
+        src["f"], src["st"] = faction_for(kinds, text)
+    if kind == "craft":
+        src["p"] = profession_for(kinds, text)
     if chance and kind == "drop":
         src["c"] = round(chance, 3)
     return src
@@ -307,6 +360,9 @@ def harvest_npcs(raw, boss_instance):
                 for c in row:
                     zones = {INSTANCE_ZONES[r[1]] for r in c["r"] if r[0] == "zone" and r[1] in INSTANCE_ZONES}
                     npcs = [r[2] for r in c["r"] if r[0] == "npc"]
+                    factions = [r[2] for r in c["r"] if r[0] == "faction"]
+                    if factions and len(npcs) == 1:
+                        NPC_FACTION[norm(npcs[0])] = factions
                     if len(zones) == 1 and len(npcs) == 1:
                         zone = zones.pop()
                         known = boss_instance.get(norm(npcs[0]))
@@ -411,6 +467,16 @@ def build():
                                     "exported": guide["at"][:10], "slots": slots}
         stats["specs"] += 1
         print(f"{key:34} {label:28} slots={len(slots):2} options={sum(len(s['o']) for s in slots)}")
+
+    # Crafted items whose source only links the recipe: take the profession from another guide's entry.
+    item_profession = {}
+    all_opts = [o for c in classes.values() for sp in c["specs"].values() for sl in sp["slots"] for o in sl["o"]]
+    for o in all_opts:
+        if o["s"].get("p"):
+            item_profession[o["i"][0]] = o["s"]["p"]
+    for o in all_opts:
+        if o["s"]["k"] == "craft" and not o["s"].get("p"):
+            o["s"]["p"] = item_profession.get(o["i"][0])
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     lines = [

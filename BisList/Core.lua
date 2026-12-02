@@ -293,6 +293,33 @@ function ns.BuildQuests(spec)
 	return list
 end
 
+-- Needed options of one source kind, grouped by keyFunc(source):
+-- { { name, score, items = { {opt, slot} } } }, most valuable group first.
+function ns.BuildGroups(spec, kind, keyFunc, fallback)
+	local byName, list = {}, {}
+	for _, slot in ipairs(spec.slots) do
+		ns.EvaluateSlot(slot)
+		for _, opt in ipairs(slot.o) do
+			if opt.need and opt.s.k == kind then
+				local name = keyFunc(opt.s) or fallback
+				local group = byName[name]
+				if not group then
+					group = { name = name, score = 0, items = {} }
+					byName[name] = group
+					list[#list + 1] = group
+				end
+				group.items[#group.items + 1] = { opt = opt, slot = slot }
+				group.score = group.score + ns.OptionWeight(opt)
+			end
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.score ~= b.score then return a.score > b.score end
+		return a.name < b.name
+	end)
+	return list
+end
+
 -- Needed BoE options for a spec: { {opt, slot, price, source} }, best tier first, then cheapest.
 function ns.BuildBoE(spec)
 	local list = {}

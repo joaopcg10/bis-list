@@ -11,7 +11,10 @@ Lists come from the Wowhead class guides (`wowhead.com/forever`). See `PLAN.md` 
 - **BiS List**: every slot with Wowhead's ranked options and where each comes from.
 - **Dungeons**: dungeons ranked by what you still need. Click a dungeon to expand bosses and items.
 - **Quests**: quest rewards you still need that are not dungeon quests, grouped by quest.
+- **Reputation**: faction rewards you still need, grouped by faction, with the standing required.
+- **Crafted**: crafted items you still need, grouped by profession, with the TSM price for BoE ones.
 - **BoE Items**: BoE upgrades you still need, with the TradeSkillMaster price.
+- Click any group header to fold it; "Collapse all" / "Expand all" does the whole tab. The state is remembered per character.
 - Right-click an item to mark it as obtained (for items in the bank). Shift-click links it in chat.
 
 ## Layout
