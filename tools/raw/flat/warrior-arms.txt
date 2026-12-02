@@ -1,0 +1,86 @@
+G~/forever/guide/classes/warrior/arms/bis-gear~Arms Warrior DPS Best in Slot (BiS) Gear - WoW: Forever - Wowhead~2026-12-02T18:34:54.410Z
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Head Armor for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Lionheart Helm^item:12640:Lionheart Helm~Blacksmithing^spell:9785:Blacksmithing
+R~Great^~Fury Visor^item:20521:Fury Visor~Voodoo Feathers^quest:8425:Voodoo Feathers
+R~Good^~Eye of Rend^item:12587:Eye of Rend~Warchief Rend Blackhand^npc:10429:Warchief Rend Blackhand
+R~Good^~Mask of the Unforgiven^item:13404:Mask of the Unforgiven~The Unforgiven^npc:10516:The Unforgiven
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Shoulder Armor for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Dark Warder's Pauldrons^item:22241:Dark Warder's Pauldrons~Warder Stilgiss^npc:9041:Warder Stilgiss
+R~Great^~Theramore Epaulets - Darkspear Epaulets^item:271956:Theramore Epaulets;item:272106:Darkspear Epaulets~Exalted with Theramore Expeditionary Force - Darkspear Raiders^faction:2799:Theramore Expeditionary Force;faction:2798:Darkspear Raiders
+R~Great with 2-set^~Premier Mortarplate Shoulders^item:272637:Premier Mortarplate Shoulders~10x Arathi Basin Mark of Honor & 6350 Honor Points^item:20559:Arathi Basin Mark of Honor;currency:1792:Honor Points
+R~Great^~Truestrike Shoulders^item:12927:Truestrike Shoulders~Princess Moira Bronzebeard^npc:8929:Princess Moira Bronzebeard
+R~Great^~Hermit's Pauldron^item:275737:Hermit's Pauldron~Work Well Done^quest:93848:Work Well Done
+R~Option^~Razorsteel Shoulders^item:20517:Razorsteel Shoulders~Voodoo Feathers^quest:8425:Voodoo Feathers
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Back Armor for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BIS^~Howler's Furs^item:272414:Howler's Furs~75x Tarnished Undermine Real^currency:3469:Tarnished Undermine Real
+R~Great^~Cape of the Black Baron^item:13340:Cape of the Black Baron~Baron Rivendare^npc:10440:Baron Rivendare
+R~Good^~Shroud of Domination^item:22337:Shroud of Domination~Lord Valthalak^npc:16042:Lord Valthalak
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Chest Armor for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Timbermaw Tunic^item:252484:Timbermaw Tunic~Leatherworking^skill:165:Leatherworking
+R~Great^~Breastplate of Heroism^item:226862:Breastplate of Heroism~Tier 0.5 Questline^
+R~Great^~Savage Gladiator Chain^item:11726:Savage Gladiator Chain~Gorosh the Dervish^npc:9027:Gorosh the Dervish
+R~Good^~Tombstone Breastplate^item:13944:Tombstone Breastplate~Darkmaster Gandling^npc:1853:Darkmaster Gandling
+R~Good^~Burnished Pridescales^item:280073:Burnished Pridescales~Unbound Spirit^npc:247231:Unbound Spirit
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Wrist Armor for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Vambraces of the Sadist^item:13400:Vambraces of the Sadist~Timmy the Cruel^npc:10808:Timmy the Cruel
+R~Great^~Battleborn Armbraces^item:12936:Battleborn Armbraces~Warchief Rend Blackhand^npc:10429:Warchief Rend Blackhand
+R~Great^~Spike Crested Bracers^item:280061:Spike Crested Bracers~Bonesnout the Unbroken^npc:247198:Bonesnout the Unbroken
+R~Good^~Gargantuan Wristguards^item:280010:Gargantuan Wristguards~Titanosaur^npc:253201:Titanosaur
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Hand Armor for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Devilsaur Gauntlets^item:15063:Devilsaur Gauntlets~Leatherworking^skill:165:Leatherworking
+R~BiS^~Theramore Gauntlets - Raider Gauntlets^item:271940:Theramore Gauntlets;item:272095:Raider Gauntlets~Exalted with Theramore Expeditionary Force - Darkspear Raiders^faction:2799:Theramore Expeditionary Force;faction:2798:Darkspear Raiders
+R~Great^~Gauntlets of Heroism^item:226861:Gauntlets of Heroism~Tier 0.5 Questline^
+R~Good^~Death Grips^item:18722:Death Grips~Magistrate Barthilas^npc:10435:Magistrate Barthilas
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Waist Armor for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Valiant's Waistguard^item:272403:Valiant's Waistguard~100x Tarnished Undermine Real^currency:3469:Tarnished Undermine Real
+R~Great^~Highlander's Plate Girdle - Defiler's Plate Girdle^item:20041:Highlander's Plate Girdle;item:20204:Defiler's Plate Girdle~Honored with The League of Arathor - The Defilers^faction:509:The League of Arathor;faction:510:The Defilers
+R~Great^~Brigam Girdle^item:13142:Brigam Girdle~General Drakkisath^npc:10363:General Drakkisath
+R~Good^~Omokk's Girth Restrainer^item:13959:Omokk's Girth Restrainer~Maxwell's Mission - Warlord's Command^quest:5081:Maxwell's Mission;quest:4903:Warlord's Command
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Leg Armor for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Devilsaur Leggings^item:15062:Devilsaur Leggings~Leatherworking^skill:165:Leatherworking
+R~BiS^~Sentinel's Plate Legguards - Outrider's Plate Legguards^item:22672:Sentinel's Plate Legguards;item:22651:Outrider's Plate Legguards~Exalted with Silverwing Sentinels - Warsong Outriders^faction:890:Silverwing Sentinels;faction:889:Warsong Outriders
+R~Good^~Legplates of Heroism^item:226859:Legplates of Heroism~Tier 0.5 Questline^
+R~Good^~Legplates of Reinforced Crystal^item:280024:Legplates of Reinforced Crystal~Nanaya^npc:261809:Nanaya
+R~Option^~Blademaster Leggings^item:12963:Blademaster Leggings~The Beast^npc:10430:The Beast
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Feet Armor for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Boots of Heroism^item:21995:Boots of Heroism~Tier 0.5 Questline^
+R~Great with 2-set^~Premier Mortarplate Boots^item:272477:Premier Mortarplate Boots~10x Darkspear Islands Mark of Honor & 7500 Honor Points^item:274895:Darkspear Islands Mark of Honor;currency:1792:Honor Points
+R~Good^~Bloodmail Boots^item:14616:Bloodmail Boots~Multiple bosses insides Scholomance^zone:2057:Scholomance
+R~Option^~Furbolg Berserker's Boots^item:287033:Furbolg Berserker's Boots~World Drop^
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Neck Jewelry for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Mark of Fordring^item:15411:Mark of Fordring~In Dreams^quest:5944:In Dreams
+R~BiS^~Amulet of the Darkmoon^item:19491:Amulet of the Darkmoon~1200 Tickets - Amulet of the Darkmoon^quest:7981:1200 Tickets - Amulet of the Darkmoon
+R~Great^~Beads of Ogre Might^item:22150:Beads of Ogre Might~Falrin's Vendetta^quest:8949:Falrin's Vendetta
+R~Good^~Imperial Jewel^item:11933:Imperial Jewel~Emperor Dagran Thaurissan^npc:9019:Emperor Dagran Thaurissan
+R~Good^~Will of the Martyr^item:17044:Will of the Martyr~Aurius' Reckoning^quest:5125:Aurius' Reckoning
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Ring Jewelry for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BIS^~Don Julio's Band^item:19325:Don Julio's Band~Exalted with Stormpike Guard - Frostwolf Clan^faction:730:Stormpike Guard;faction:729:Frostwolf Clan
+R~BiS^~Cutthroat's Signet^item:272408:Cutthroat's Signet~75 Tarnished Undermine Real^currency:3469:Tarnished Undermine Real
+R~Great^~Magni's Will^item:12548:Magni's Will~The Princess's Surprise^quest:4363:The Princess's Surprise
+R~Great^~Painweaver Band^item:13098:Painweaver Band~General Drakkisath^npc:10363:General Drakkisath
+R~Good^~Myrmidon's Signet^item:2246:Myrmidon's Signet~World Drop^
+R~Option^~Magma Forged Band^item:22255:Magma Forged Band~Secret Safe^object:161495:Secret Safe
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Trinkets for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Heart of Wyrmthalak^item:22321:Heart of Wyrmthalak~Overlord Wyrmthalak^npc:9568:Overlord Wyrmthalak
+R~BiS^~Blackhand's Breadth^item:13965:Blackhand's Breadth~General Drakkisath's Demise^quest:5102:General Drakkisath's Demise
+R~BiS Situational^~Hand of Justice^item:11815:Hand of Justice~Emperor Dagran Thaurissan^npc:9019:Emperor Dagran Thaurissan
+R~Situational^~Darkmoon Card: Maelstrom^item:19289:Darkmoon Card: Maelstrom~Elementals Deck^item:19267:Elementals Deck
+R~Situational^~Seal of the Dawn^item:13209:Seal of the Dawn~The Active Agent^quest:5213:The Active Agent
+R~Situational^~Cannonball Runner^item:13382:Cannonball Runner~Cannon Master Willey^npc:10997:Cannon Master Willey
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Two-Handed Weapons for Arms Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Destiny^item:647:Destiny~World Drop^
+R~Great^~Blackblade of Shahram^item:12592:Blackblade of Shahram~General Drakkisath^npc:10363:General Drakkisath
+R~Great^~Runeblade of Baron Rivendare^item:13505:Runeblade of Baron Rivendare~Baron Rivendare^npc:10440:Baron Rivendare
+R~Good^~The Unstoppable Force^item:19323:The Unstoppable Force~Exalted with Stormpike Guard - Frostwolf Clan^faction:730:Stormpike Guard;faction:729:Frostwolf Clan
+R~Good^~Brain Hacker^item:1263:Brain Hacker~World Drop^
+R~Good^~Barbarous Blade^item:18520:Barbarous Blade~King Gordok^npc:11501:King Gordok
+R~Good^~Relentless Scythe^item:13163:Relentless Scythe~Overlord Wyrmthalak^npc:9568:Overlord Wyrmthalak
+R~Good^~Ice Barbed Spear^item:19106:Ice Barbed Spear~Hero of the Stormpike - Hero of the Frostwolf^quest:8271:Hero of the Stormpike;quest:8272:Hero of the Frostwolf
+R~Decent^~Flameslash Crescent^item:280056:Flameslash Crescent~Impaan the Imprisoner^npc:247206:Impaan the Imprisoner
+T~Best In Slot Gear for Arms Warrior DPS in Phase 1 WoW: Forever~Best in Slot Ranged Weapon for Protection Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Bloodseeker^item:19107:Bloodseeker~Hero of the Stormpike^quest:8271:Hero of the Stormpike
+R~Great^~Satyr's Bow^item:18323:Satyr's Bow~Zevrim Thornhoof^npc:11490:Zevrim Thornhoof
+R~Great^~Deep Jungle Rifle^item:280020:Deep Jungle Rifle~Thunderhoof^npc:261812:Thunderhoof
+R~Good^~Truesight Rifle^item:280083:Truesight Rifle~Sabella No-Eyes^npc:269151:Sabella No-Eyes
+R~Good^~Gorewood Bow^item:16996:Gorewood Bow~The Scarlet Oracle, Demetria^quest:6148:The Scarlet Oracle, Demetria
+R~Option^~Precisely Calibrated Boomstick^item:2100:Precisely Calibrated Boomstick~World Drop^

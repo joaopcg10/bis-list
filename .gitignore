@@ -1,0 +1,4 @@
+# Cached loot pages; re-download with tools/fetch_loot.py
+tools/raw/wowsrc/
+__pycache__/
+*.pyc

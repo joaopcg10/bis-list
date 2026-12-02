@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: BiS List
+## Notes: Best-in-slot gear to farm, dungeon priority and BoE prices. Lists from Wowhead class guides.
+## Author: joaop
+## Version: 0.3.0
+## IconTexture: Interface\Icons\INV_Misc_Note_01
+## SavedVariables: BisListDB
+## SavedVariablesPerCharacter: BisListCharDB
+## OptionalDeps: TradeSkillMaster
+## AddonCompartmentFunc: BisList_OnAddonCompartmentClick
+
+Data\BisLists.lua
+Core.lua
+UI.lua
+Minimap.lua
+Tooltip.lua

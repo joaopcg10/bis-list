@@ -1,0 +1,87 @@
+G~/forever/guide/classes/warrior/fury/bis-gear~Fury Warrior DPS Best in Slot (BiS) Gear - WoW: Forever - Wowhead~2026-12-02T18:50:37.046Z
+T~~Best in Slot Head Armor for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Lionheart Helm^item:12640:Lionheart Helm~Blacksmithing^skill:164:Blacksmithing
+R~Great^~Eye of Rend^item:12587:Eye of Rend~Warchief Rend Blackhand^npc:10429:Warchief Rend Blackhand
+R~Good^~Fury Visor^item:20521:Fury Visor~Voodoo Feathers^quest:8425:Voodoo Feathers
+R~Good^~Ragefury Eyepatch^item:11735:Ragefury Eyepatch~Hurley Blackbreath^npc:9537:Hurley Blackbreath
+T~~Best in Slot Shoulder Armor for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Dark Warder's Pauldrons^item:22241:Dark Warder's Pauldrons~Warder Stilgiss^npc:9041:Warder Stilgiss
+R~Great^~Truestrike Shoulders^item:12927:Truestrike Shoulders~npc=9816]^
+R~Good^~Death's Clutch^item:14503:Death's Clutch~Ras Frostwhisper^npc:10508:Ras Frostwhisper
+R~Option^~Razorsteel Shoulders^item:20517:Razorsteel Shoulders~Voodoo Feathers^quest:8425:Voodoo Feathers
+T~~Best in Slot Back Armor for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Howler's Furs^item:272414:Howler's Furs~Pix Xizzix^npc:227853:Pix Xizzix
+R~Great^~Cape of the Black Baron^item:13340:Cape of the Black Baron~Baron Rivendare^npc:10440:Baron Rivendare
+R~Good^~Blackveil Cape^item:11626:Blackveil Cape~High Interrogator Gerstahn^npc:9018:High Interrogator Gerstahn
+R~Option^~Shroud of Domination^item:22337:Shroud of Domination~Lord Valthalak^npc:16042:Lord Valthalak
+T~~Best in Slot Chest Armor for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Timbermaw Tunic^item:252484:Timbermaw Tunic~Timbermaw Tunic^spell:1255014:Timbermaw Tunic
+R~Great^~Dawn Armor^item:252483:Dawn Armor~Dawn Armor^spell:1255015:Dawn Armor
+R~Good^~Savage Gladiator Chain^item:11726:Savage Gladiator Chain~Gorosh the Dervish^npc:9027:Gorosh the Dervish
+R~Option^~Tombstone Breastplate^item:13944:Tombstone Breastplate~Darkmaster Gandling^npc:1853:Darkmaster Gandling
+T~~Best in Slot Wrist Armor for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Battleborn Armbraces^item:12936:Battleborn Armbraces~Warchief Rend Blackhand^npc:10429:Warchief Rend Blackhand
+R~BiS^~Berserker Bracers^item:19578:Berserker Bracers~Illiyana Moonblaze/Kelm Hargunth^npc:14753:Illiyana Moonblaze;npc:14754:Kelm Hargunth
+R~Good^~Vambraces of the Sadist^item:13400:Vambraces of the Sadist~Timmy the Cruel^npc:10808:Timmy the Cruel
+R~Option^~Bracers of the Eclipse^item:18375:Bracers of the Eclipse~Prince Tortheldrin^npc:11486:Prince Tortheldrin
+T~~Best in Slot Hand Armor for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Raider Gauntlets^item:272095:Raider Gauntlets~Creeg Bothunk^npc:263570:Creeg Bothunk
+R~BiS^~Devilsaur Gauntlets^item:15063:Devilsaur Gauntlets~Devilsaur Gauntlets^spell:19084:Devilsaur Gauntlets
+R~Good^~Gauntlets of Heroism^item:226861:Gauntlets of Heroism~0.5 Questline^
+R~Option^~Timbermaw Brawlers^item:19049:Timbermaw Brawlers~Timbermaw Brawlers^spell:23704:Timbermaw Brawlers
+T~~Best in Slot Waist Armor for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Valiant's Waistguard^item:272403:Valiant's Waistguard~Pix Xizzix^npc:227853:Pix Xizzix
+R~BiS^~Marshal's Plate Girdle or General's Plate Girdle^item:16482:Marshal's Plate Girdle;item:16547:General's Plate Girdle~Rank 9 PvP^
+R~Good^~Omokk's Girth Restrainer^item:13959:Omokk's Girth Restrainer~Warlord's Command or Maxwell's Mission^quest:4903:Warlord's Command;quest:5081:Maxwell's Mission
+T~~Best in Slot Leg Armor for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Devilsaur Leggings^item:15062:Devilsaur Leggings~Devilsaur Leggings^spell:19097:Devilsaur Leggings
+R~BiS^~Outrider's Plate Legguards or Sentinel's Plate Legguards^item:22651:Outrider's Plate Legguards;item:22672:Sentinel's Plate Legguards~Warsong Gulch Exalted^
+R~Good^~Handcrafted Mastersmith Leggings^item:13498:Handcrafted Mastersmith Leggings~Goraluk Anvilcrack^npc:10899:Goraluk Anvilcrack
+R~Option^~Legplates of Heroism^item:226859:Legplates of Heroism~Warrior T0.5 Questline^
+T~~Best in Slot Feet Armor for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Furbolg Berserker's Boots^item:287033:Furbolg Berserker's Boots~Blackmaw Hold^zone:16554:Blackmaw Hold
+R~BiS^~Battleboots of Heroism^item:226857:Battleboots of Heroism~Warrior T0.5 questline^
+R~Good^~Battlechaser's Greaves^item:12555:Battlechaser's Greaves~Blackrock Depths^zone:1584:Blackrock Depths
+R~Good^~Windreaver Greaves^item:13967:Windreaver Greaves~Kirtonos the Herald^npc:10506:Kirtonos the Herald
+T~~Best in Slot Neck Jewelry for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Mark of Fordring^item:15411:Mark of Fordring~In Dreams^quest:5944:In Dreams
+R~BiS^~Amulet of the Darkmoon^item:19491:Amulet of the Darkmoon~1200 Tickets - Amulet of the Darkmoon^quest:7981:1200 Tickets - Amulet of the Darkmoon
+R~Good^~Beads of Ogre Might^item:22150:Beads of Ogre Might~Falrin's Vendetta^quest:8949:Falrin's Vendetta
+R~Option^~Emberfury Talisman^item:12929:Emberfury Talisman~Pyroguard Emberseer^npc:9816:Pyroguard Emberseer
+T~~Best in Slot Ring Jewelry for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Cutthroat's Signet^item:272408:Cutthroat's Signet~Pix Xizzix^npc:227853:Pix Xizzix
+R~BiS^~Don Julio's Band^item:19325:Don Julio's Band~Grunnda Wolfheart or Gaelden Hammersmith^npc:13218:Grunnda Wolfheart;npc:13216:Gaelden Hammersmith
+R~Good (Alliance Only)^~Magni's Will^item:12548:Magni's Will~The Princess's Surprise^quest:4363:The Princess's Surprise
+R~Good^~Painweaver Band^item:13098:Painweaver Band~General Drakkisath^npc:10363:General Drakkisath
+R~Good^~Blackstone Ring^item:17713:Blackstone Ring~Princess Theradras^npc:12201:Princess Theradras
+T~~Best in Slot Trinkets for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Blackhand's Breadth^item:13965:Blackhand's Breadth~For The Horde! or General Drakkisath's Demise^quest:4974:For The Horde!;quest:5102:General Drakkisath's Demise
+R~BiS^~Heart of Wyrmthalak^item:22321:Heart of Wyrmthalak~Overlord Wyrmthalak^npc:9568:Overlord Wyrmthalak
+R~Good^~Seal of the Dawn^item:13209:Seal of the Dawn~The Active Agent^quest:5213:The Active Agent
+R~Option^~Adaptive Combat Assistant^item:272437:Adaptive Combat Assistant~Pix Xizzix^npc:227853:Pix Xizzix
+R~Option^~Hand of Justice^item:11815:Hand of Justice~Emperor Dagran Thaurissan^npc:9019:Emperor Dagran Thaurissan
+R~Option^~Highborne Research Tablet^item:260205:Highborne Research Tablet~Your Final Reward^quest:89053:Your Final Reward
+T~~Best in Slot One-Handed Weapons for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Persuader^item:22384:Persuader~Persuader^spell:27830:Persuader
+R~BiS^~Ironfoe^item:11684:Ironfoe~Emperor Dagran Thaurissan^npc:9019:Emperor Dagran Thaurissan
+R~Great^~Dal'Rend's Sacred Charge^item:12940:Dal'Rend's Sacred Charge~Warchief Rend Blackhand^npc:10429:Warchief Rend Blackhand
+R~Good^~Stormstrike Hammer or Frostbite^item:19104:Stormstrike Hammer;item:19103:Frostbite~Alterac Valley Revered^
+R~Good^~Sword of Zeal^item:6622:Sword of Zeal~World Drop^
+R~Good^~Skullforge Reaver^item:13361:Skullforge Reaver~Baron Rivendare^npc:10440:Baron Rivendare
+T~~Best in Slot Two-Handed Weapons for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Destiny^item:647:Destiny~World Drop^
+R~BiS^~Blackblade of Shahram^item:12592:Blackblade of Shahram~General Drakkisath^npc:10363:General Drakkisath
+R~Great^~The Unstoppable Force^item:19323:The Unstoppable Force~Exalted with Alterac Valley Reputation^
+R~Great^~Runeblade of Baron Rivendare^item:13505:Runeblade of Baron Rivendare~Baron Rivendare^npc:10440:Baron Rivendare
+R~Good^~Barbarous Blade^item:18520:Barbarous Blade~King Gordok^npc:11501:King Gordok
+T~~Best in Slot Offhands for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Persuader^item:22384:Persuader~Persuader^spell:27830:Persuader
+R~BiS^~Flurry Axe^item:871:Flurry Axe~World Drop^
+R~Good^~Stormstrike Hammer or Frostbite^item:19104:Stormstrike Hammer;item:19103:Frostbite~Alterac Valley Revered^
+R~Good^~Dal'Rend's Tribal Guardian^item:12939:Dal'Rend's Tribal Guardian~Warchief Rend Blackhand^npc:10429:Warchief Rend Blackhand
+R~Good^~Mirah's Song^item:15806:Mirah's Song~Kirtonos the Herald^quest:5384:Kirtonos the Herald
+T~~Best in Slot Ranged Weapons for Fury Warrior in WoW: Forever~~Rank/Item/Source
+R~BiS^~Bloodseeker^item:19107:Bloodseeker~Hero of the Stormpike^quest:8271:Hero of the Stormpike
+R~BiS^~Blackcrow^item:12651:Blackcrow~Shadow Hunter Vosh'gajin^npc:9236:Shadow Hunter Vosh'gajin
+R~Great^~Satyr's Bow^item:18323:Satyr's Bow~Zevrim Thornhoof^npc:11490:Zevrim Thornhoof
+R~Great^~Deep Jungle Rifle^item:280020:Deep Jungle Rifle~Thunderhoof^npc:261812:Thunderhoof
