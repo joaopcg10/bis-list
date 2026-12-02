@@ -458,7 +458,7 @@ local function BuildDungeonRows(spec, out)
 			end
 		end
 	end
-	return "Score = sum of (rank weight x drop chance) for items you still need. ~ marks an assumed drop chance."
+	return "Score = sum of rank weights for items you still need. Drop chance is shown for information; ~ marks an assumed one."
 end
 
 local function BuildQuestRows(spec, out)

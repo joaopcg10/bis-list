@@ -228,7 +228,8 @@ function ns.BuildDungeons(spec)
 				elseif not chance then
 					chance = BisListDB.defaultChance
 				end
-				local score = ns.OptionWeight(opt) * chance
+				-- Priority depends only on the item's rank in the BiS list; the drop chance is display-only.
+				local score = ns.OptionWeight(opt)
 				local dungeon = byName[src.z]
 				if not dungeon then
 					dungeon = { name = src.z, score = 0, count = 0, bosses = {}, bossByName = {} }

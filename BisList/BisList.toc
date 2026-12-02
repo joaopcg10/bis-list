@@ -2,7 +2,7 @@
 ## Title: BiS List
 ## Notes: Best-in-slot gear to farm, dungeon priority and BoE prices. Lists from Wowhead class guides.
 ## Author: joaop
-## Version: 0.5.0
+## Version: 0.5.1
 ## IconTexture: Interface\Icons\INV_Misc_Note_01
 ## SavedVariables: BisListDB
 ## SavedVariablesPerCharacter: BisListCharDB

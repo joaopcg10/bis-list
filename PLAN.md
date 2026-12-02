@@ -8,7 +8,7 @@ _Written 2026-12-02, against client build 1.60.1.71139._
 - **Tested**: offline only, against a mocked WoW API (all 28 specs render on all tabs). **Not yet run in the game client.**
 - **Changed from the plan below**:
   - Item name, icon, quality and bind type come from the game client at runtime, so the Wowhead tooltip endpoint is not used.
-  - Wowhead's Source column is the main "where to get it" data. wowsrc only supplies drop chances, and only has them for about 5% of BiS drops, so most scores use an assumed 15% chance (shown with `~`).
+  - Wowhead's Source column is the main "where to get it" data. wowsrc only supplies drop chances, and only has them for about 5% of BiS drops, so most items show an assumed 15% chance (marked with `~`). Drop chance is display-only and does not affect dungeon priority.
   - wowsrc has no pages for the new Forever dungeons; those are matched from Wowhead's boss and zone links.
   - All data is in one file, `Data/BisLists.lua`; code is `Core.lua`, `UI.lua`, `Tooltip.lua`.
 
@@ -78,7 +78,7 @@ BoE detection uses the bind type from the pipeline, confirmed at runtime with `C
 For each slot, only items ranked better than what the character currently owns count. Each counts as:
 
 ```
-item score    = rank weight × drop chance
+item score    = rank weight (drop chance is shown in the UI but does not affect priority)
 rank weight   = 1.0 (rank 1), 0.6 (rank 2), 0.35 (rank 3), lower beyond
 dungeon score = sum of item scores over all its bosses
 ```
