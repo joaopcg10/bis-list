@@ -6,6 +6,7 @@ _Written 2026-12-02, against client build 1.60.1.71139._
 
 - **Done**: Wowhead export for all 28 guides; loot fetch for 27 instances; data build; addon v0.2.0 with BiS, Dungeons and BoE tabs, minimap button, tooltip lines, ownership tracking, TSM prices. Installed into `_forever_\Interface\AddOns\BisList`.
 - **Tested**: offline only, against a mocked WoW API (all 28 specs render on all tabs). **Not yet run in the game client.**
+- **Added 2026-12-09 (v0.6.0)**: Enchants and Consumables tabs, from each spec's separate Wowhead "Enchants & Consumables" guide (28 guides, `tools/raw/wowhead-enchants-consumables-raw.json`, parsed by `tools/build_extras.py`). The guides use about 25 different table layouts, so columns are read by header name. Tested offline against a mocked WoW API only.
 - **Changed from the plan below**:
   - Item name, icon, quality and bind type come from the game client at runtime, so the Wowhead tooltip endpoint is not used.
   - Wowhead's Source column is the main "where to get it" data. wowsrc only supplies drop chances, and only has them for about 5% of BiS drops, so most items show an assumed 15% chance (marked with `~`). Drop chance is display-only and does not affect dungeon priority.

@@ -1,4 +1,5 @@
--- BiS List: main window with three tabs (BiS list, Dungeons, BoE).
+-- BiS List: main window. Three tabs: Gear (with sub-tabs BiS list, Dungeons, Quests, Reputation, Crafted, BoE),
+-- Consumables and Enchants.
 local ADDON, ns = ...
 
 local WIDTH, HEIGHT, ROW_HEIGHT = 840, 600, 24
@@ -9,7 +10,13 @@ local CLASS_NAMES = {
 	DRUID = "Druid", HUNTER = "Hunter", MAGE = "Mage", PALADIN = "Paladin", PRIEST = "Priest",
 	ROGUE = "Rogue", SHAMAN = "Shaman", WARLOCK = "Warlock", WARRIOR = "Warrior",
 }
+-- Top-level tabs. "gear" shows the GEAR_TABS row underneath; the other two are a list of their own.
 local TABS = {
+	{ key = "gear", label = "Gear" },
+	{ key = "consumables", label = "Consumables", columns = { "RANK", "ITEM", "EFFECT", "HAVE / PRICE" } },
+	{ key = "enchants", label = "Enchants", columns = { "RANK", "ENCHANT", "EFFECT", "MATERIALS" } },
+}
+local GEAR_TABS = {
 	{ key = "bis", label = "BiS List", columns = { "RANK", "ITEM", "SOURCE", "STATUS" } },
 	{ key = "dungeons", label = "Dungeons", columns = { "RANK", "ITEM", "SLOT", "DROP CHANCE" } },
 	{ key = "quests", label = "Quests", columns = { "RANK", "ITEM", "SLOT", "" } },
@@ -17,6 +24,8 @@ local TABS = {
 	{ key = "craft", label = "Crafted", columns = { "RANK", "ITEM", "SLOT", "PRICE" } },
 	{ key = "boe", label = "BoE Items", columns = { "RANK", "ITEM", "SLOT", "PRICE" } },
 }
+local SUBTAB_ROW = 26 -- height of the Gear sub-tab row; the list starts this much lower while it shows
+local QUESTION_ICON = "Interface\\Icons\\INV_Misc_QuestionMark"
 -- Column x offsets and widths for item rows.
 local COL = { rankX = 34, rankW = 132, nameX = 170, nameW = 240, srcX = 416, srcW = 280, rightW = 110 }
 local KIND_COLOR = {
@@ -26,7 +35,8 @@ local KIND_COLOR = {
 local TIER_RGB = { { 1, 0.5, 0 }, { 0.64, 0.21, 0.93 }, { 0, 0.44, 0.87 }, { 0.5, 0.5, 0.5 } }
 
 local main, content, rows, menu, footer
-local activeTab = "bis"
+local activeTop, activeGear = "gear", "bis"
+local activeTab = "bis" -- the list being shown: a GEAR_TABS key, "consumables" or "enchants"
 local accent = { 1, 0.82, 0 }
 
 -- ---------------------------------------------------------------------------
@@ -187,22 +197,40 @@ local function Row_OnEnter(self)
 	local d = self.data
 	if not d then return end
 	self.hover:Show()
-	if not d.opt then return end
+	local opt = d.opt
+	if not opt then return end
 	GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-	local _, link = ns.ItemInfo(d.opt.i[1])
-	local ok = pcall(GameTooltip.SetHyperlink, GameTooltip, link or ("item:" .. d.opt.i[1]))
-	if not ok then GameTooltip:SetText(d.opt.n) end
-	if d.opt.s.x then
-		GameTooltip:AddLine(" ")
-		GameTooltip:AddLine("Wowhead: " .. d.opt.s.x, 0.7, 0.7, 0.7, true)
+	local ok
+	if opt.sp then
+		ok = pcall(GameTooltip.SetHyperlink, GameTooltip, "spell:" .. opt.sp)
+	else
+		local _, link = ns.ItemInfo(opt.i[1])
+		ok = pcall(GameTooltip.SetHyperlink, GameTooltip, link or ("item:" .. opt.i[1]))
 	end
-	if #d.opt.i > 1 then
-		for i = 2, #d.opt.i do
-			local altName = ns.ItemInfo(d.opt.i[i])
-			GameTooltip:AddLine("Variant: " .. (altName or ("item " .. d.opt.i[i])), 0.7, 0.7, 0.7)
+	if not ok then GameTooltip:SetText(opt.n) end
+	-- Gear options keep Wowhead's note on the source; enchants and consumables on the option itself.
+	local note = (opt.s and opt.s.x) or opt.x
+	if note or opt.q then GameTooltip:AddLine(" ") end
+	if note then GameTooltip:AddLine("Wowhead: " .. note, 0.7, 0.7, 0.7, true) end
+	if opt.q then GameTooltip:AddLine("Requires: " .. opt.q, 0.7, 0.7, 0.7, true) end
+	if opt.m then
+		GameTooltip:AddLine(" ")
+		GameTooltip:AddLine("Materials:", 1, 0.82, 0)
+		for _, mat in ipairs(opt.m) do
+			local matName = ns.ItemInfo(mat[1]) or mat[3]
+			local price = ns.GetMatPrice(mat[1])
+			GameTooltip:AddDoubleLine(mat[2] .. "x " .. matName, price and ns.FormatMoney(price * mat[2]) or "|cff808080no price|r", 0.9, 0.9, 0.9)
+		end
+		local total, missing = ns.OptionCost(opt)
+		if total then
+			GameTooltip:AddDoubleLine("Total" .. (missing > 0 and (" (" .. missing .. " without a price)") or ""), ns.FormatMoney(total), 1, 0.82, 0)
 		end
 	end
-	GameTooltip:AddLine("Shift-click to link. Right-click to mark as obtained.", 0.4, 0.8, 0.4, true)
+	for i = 2, opt.i and #opt.i or 0 do
+		local altName = ns.ItemInfo(opt.i[i])
+		GameTooltip:AddLine("Variant: " .. (altName or ("item " .. opt.i[i])), 0.7, 0.7, 0.7)
+	end
+	GameTooltip:AddLine(d.hint or "Shift-click to link. Right-click to mark as obtained.", 0.4, 0.8, 0.4, true)
 	GameTooltip:Show()
 end
 
@@ -220,9 +248,18 @@ local function Row_OnClick(self, button)
 	end
 	if not d.opt then return end
 	if button == "RightButton" then
-		ns.ToggleManual(d.opt)
+		if d.mark then
+			d.mark()
+		elseif d.opt.s then -- gear option
+			ns.ToggleManual(d.opt)
+		end
 	elseif IsShiftKeyDown() then
-		local _, link = ns.ItemInfo(d.opt.i[1])
+		local link, _
+		if d.opt.sp then
+			_, _, link = ns.SpellInfo(d.opt.sp)
+		else
+			_, link = ns.ItemInfo(d.opt.i[1])
+		end
 		if link and ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
 	end
 end
@@ -348,7 +385,7 @@ local function ItemRow(opt, extra)
 	local _, _, _, icon = ns.ItemInfo(opt.i[1])
 	local nameText, quality = ItemNameText(opt)
 	local d = {
-		icon = icon or "Interface\\Icons\\INV_Misc_QuestionMark",
+		icon = icon or QUESTION_ICON,
 		quality = quality,
 		c1 = RankText(opt),
 		c2 = nameText,
@@ -356,6 +393,30 @@ local function ItemRow(opt, extra)
 		opt = opt,
 	}
 	if extra then for k, v in pairs(extra) do d[k] = v end end
+	return d
+end
+
+-- Row for an enchant or consumable option: an item (opt.i) or a spell (opt.sp), with Wowhead's note.
+local function ExtraRow(opt, extra)
+	local icon, nameText, quality
+	if opt.i then
+		local _, _, _, itemIcon = ns.ItemInfo(opt.i[1])
+		icon = itemIcon
+		nameText, quality = ItemNameText(opt)
+	else
+		local name, spellIcon = ns.SpellInfo(opt.sp)
+		icon = spellIcon
+		nameText = "|cff71d5ff" .. (name or opt.n) .. "|r"
+	end
+	local d = {
+		icon = icon or QUESTION_ICON,
+		quality = quality,
+		c1 = RankText(opt),
+		c2 = nameText,
+		c3 = opt.x and ("|cffd0d0d0" .. opt.x .. "|r") or "",
+		opt = opt,
+	}
+	for k, v in pairs(extra) do d[k] = v end
 	return d
 end
 
@@ -592,6 +653,84 @@ local function BuildBoeRows(spec, out)
 	return text .. "    |cff808080TSM " .. BisListDB.priceSource .. "|r"
 end
 
+local function BuildEnchantRows(spec, out)
+	local groups = spec.enchants or {}
+	if #groups == 0 then
+		out[#out + 1] = { sub = true, c1 = "Wowhead's guide has no enchant table for this spec." }
+	end
+	local done, hideDone = BisListCharDB.done, BisListCharDB.hideDone
+	for _, group in ipairs(groups) do
+		local applied = false
+		for _, opt in ipairs(group.o) do
+			if done[ns.ExtraKey(group, opt)] then applied = true break end
+		end
+		if not (hideDone and applied) then
+			local open = IsOpen(group.l, true)
+			local prefix, toggle = Fold(group.l, open)
+			out[#out + 1] = {
+				header = true,
+				c1 = prefix .. group.l,
+				c4 = applied and (CHECK .. " |cff40ff40done|r") or ("|cffd0d0d0" .. #group.o .. " option" .. (#group.o == 1 and "" or "s") .. "|r"),
+				toggle = toggle,
+			}
+			for _, opt in ipairs(open and group.o or {}) do
+				local key = ns.ExtraKey(group, opt)
+				local have = done[key] and true or false
+				-- Materials cost (or the item's own price); "+" when some materials have no price.
+				local right
+				local cost, missing = ns.OptionCost(opt)
+				if have then
+					right = CHECK .. " |cff40ff40applied|r"
+				elseif cost then
+					right = ns.FormatMoney(cost) .. (missing > 0 and " |cff909090+|r" or "")
+				elseif opt.m and not ns.HasTSM() then
+					right = "|cff808080TSM missing|r"
+				else
+					right = opt.q and ("|cff909090" .. opt.q .. "|r") or ""
+				end
+				out[#out + 1] = ExtraRow(opt, {
+					c4 = right,
+					have = have,
+					dim = applied and not have,
+					mark = function() ns.ToggleDone(key) end,
+					hint = "Shift-click to link. Right-click to mark as applied.",
+				})
+			end
+		end
+	end
+	return "Price = materials at TSM prices (+ = some have no price; hover for the list). Right-click an enchant when it is on your gear."
+end
+
+local function BuildConsumableRows(spec, out)
+	local groups = spec.consumables or {}
+	if #groups == 0 then
+		out[#out + 1] = { sub = true, c1 = "Wowhead's guide has no consumable table for this spec." }
+	end
+	local hasTSM = ns.HasTSM()
+	for _, group in ipairs(groups) do
+		local open = IsOpen(group.l, true)
+		local prefix, toggle = Fold(group.l, open)
+		out[#out + 1] = {
+			header = true,
+			c1 = prefix .. group.l,
+			c4 = "|cffd0d0d0" .. #group.o .. " option" .. (#group.o == 1 and "" or "s") .. "|r",
+			toggle = toggle,
+		}
+		for _, opt in ipairs(open and group.o or {}) do
+			local count = opt.i and ns.ItemCount(opt.i[1]) or 0
+			local right = ""
+			if count > 0 then
+				right = "|cff40ff40x" .. count .. "|r"
+			elseif opt.i and hasTSM then
+				local price = ns.GetPrice(opt.i[1])
+				if price then right = ns.FormatMoney(price) end
+			end
+			out[#out + 1] = ExtraRow(opt, { c4 = right, have = count > 0, hint = "Shift-click to link." })
+		end
+	end
+	return "Green rows are in your bags or bank (with the count)." .. (hasTSM and " Others show the TSM price." or "")
+end
+
 -- ---------------------------------------------------------------------------
 -- Refresh
 -- ---------------------------------------------------------------------------
@@ -609,14 +748,21 @@ local function Refresh()
 	main.hideCheck.mark:SetColorTexture(accent[1], accent[2], accent[3], 1)
 
 	local columns
-	for _, tab in ipairs(main.tabs) do
-		local active = tab.key == activeTab
+	local gear = activeTop == "gear"
+	local function Style(tab, active)
 		tab.underline:SetShown(active)
 		tab.underline:SetColorTexture(accent[1], accent[2], accent[3], 1)
 		tab.label:SetTextColor(active and 1 or 0.65, active and 1 or 0.65, active and 1 or 0.65)
 		tab.bg:SetColorTexture(0.13, 0.13, 0.17, active and 1 or 0)
-		if active then columns = tab.columns end
+		if active and tab.columns then columns = tab.columns end
 	end
+	for _, tab in ipairs(main.tabs) do Style(tab, tab.key == activeTop) end
+	for _, tab in ipairs(main.subTabs) do
+		tab:SetShown(gear)
+		Style(tab, gear and tab.key == activeGear)
+	end
+	main.subTabLine:SetShown(gear)
+	main.LayoutList(gear and SUBTAB_ROW or 0)
 	for i = 1, 4 do main.columnLabels[i]:SetText(columns[i]) end
 
 	-- Overall progress: slots with nothing left to get.
@@ -645,6 +791,10 @@ local function Refresh()
 		note = BuildRepRows(spec, out)
 	elseif activeTab == "craft" then
 		note = BuildCraftRows(spec, out)
+	elseif activeTab == "enchants" then
+		note = BuildEnchantRows(spec, out)
+	elseif activeTab == "consumables" then
+		note = BuildConsumableRows(spec, out)
 	else
 		note = BuildBoeRows(spec, out)
 	end
@@ -652,7 +802,8 @@ local function Refresh()
 	for i = #out + 1, #rows do rows[i]:Hide() end
 	content:SetHeight(math.max(1, #out * ROW_HEIGHT))
 	footer:SetText(note or "")
-	main.source:SetText("Wowhead, exported " .. (spec.exported or "?"))
+	local extraTab = activeTab == "enchants" or activeTab == "consumables"
+	main.source:SetText("Wowhead, exported " .. ((extraTab and spec.extraExported) or spec.exported or "?"))
 	local allCollapsed = BisListCharDB.collapseAll and BisListCharDB.collapseAll[activeTab]
 	main.foldButton.label:SetText(allCollapsed and "Expand all" or "Collapse all")
 end
@@ -792,14 +943,13 @@ local function CreateMain()
 	main.progressText:SetPoint("CENTER")
 
 	-- Tabs
-	main.tabs = {}
-	for i, info in ipairs(TABS) do
+	local function MakeTab(info, x, y, width, height, font, onClick)
 		local tab = CreateFrame("Button", nil, main)
-		tab:SetSize(100, 26)
-		tab:SetPoint("TOPLEFT", 12 + (i - 1) * 104, -80)
+		tab:SetSize(width, height)
+		tab:SetPoint("TOPLEFT", x, y)
 		tab.bg = Fill(tab, "BACKGROUND", 0.13, 0.13, 0.17, 0)
 		tab.bg:SetAllPoints()
-		tab.label = tab:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+		tab.label = tab:CreateFontString(nil, "OVERLAY", font)
 		tab.label:SetPoint("CENTER")
 		tab.label:SetText(info.label)
 		tab.underline = Fill(tab, "ARTWORK", 1, 0.82, 0, 1)
@@ -812,16 +962,29 @@ local function CreateMain()
 		tab.key = info.key
 		tab.columns = info.columns
 		tab:SetScript("OnClick", function()
-			activeTab = info.key
+			onClick(info.key)
+			activeTab = activeTop == "gear" and activeGear or activeTop
 			main.scroll:SetVerticalScroll(0)
 			Refresh()
 		end)
-		main.tabs[i] = tab
+		return tab
+	end
+	main.tabs, main.subTabs = {}, {}
+	for i, info in ipairs(TABS) do
+		main.tabs[i] = MakeTab(info, 12 + (i - 1) * 124, -80, 120, 26, "GameFontNormal", function(key) activeTop = key end)
 	end
 	local tabLine = Fill(main, "ARTWORK", 0.25, 0.25, 0.3, 1)
 	tabLine:SetPoint("TOPLEFT", 12, -106)
 	tabLine:SetPoint("TOPRIGHT", -12, -106)
 	tabLine:SetHeight(1)
+	-- Gear sub-tabs, one row lower; hidden on the other two tabs.
+	for i, info in ipairs(GEAR_TABS) do
+		main.subTabs[i] = MakeTab(info, 12 + (i - 1) * 94, -109, 92, 22, "GameFontHighlightSmall", function(key) activeGear = key end)
+	end
+	main.subTabLine = Fill(main, "ARTWORK", 0.2, 0.2, 0.24, 1)
+	main.subTabLine:SetPoint("TOPLEFT", 12, -106 - SUBTAB_ROW)
+	main.subTabLine:SetPoint("TOPRIGHT", -12, -106 - SUBTAB_ROW)
+	main.subTabLine:SetHeight(1)
 
 	main.source = main:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
 	main.source:SetPoint("TOPRIGHT", -36, -13)
@@ -838,19 +1001,26 @@ local function CreateMain()
 	main.columnLabels = {}
 	local xs = { COL.rankX, COL.nameX, COL.srcX }
 	for i = 1, 4 do
-		local fs = main:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-		if i < 4 then
-			fs:SetPoint("TOPLEFT", 12 + xs[i], -113)
-		else
-			fs:SetPoint("TOPRIGHT", -42, -113)
-		end
-		main.columnLabels[i] = fs
+		main.columnLabels[i] = main:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
 	end
 
 	-- List
 	local scroll = CreateFrame("ScrollFrame", "BisListScrollFrame", main, "UIPanelScrollFrameTemplate")
-	scroll:SetPoint("TOPLEFT", 12, -128)
-	scroll:SetPoint("BOTTOMRIGHT", -32, 32)
+	-- Column labels and list sit `offset` lower when the Gear sub-tab row is showing.
+	function main.LayoutList(offset)
+		for i, fs in ipairs(main.columnLabels) do
+			fs:ClearAllPoints()
+			if i < 4 then
+				fs:SetPoint("TOPLEFT", 12 + xs[i], -113 - offset)
+			else
+				fs:SetPoint("TOPRIGHT", -42, -113 - offset)
+			end
+		end
+		scroll:ClearAllPoints()
+		scroll:SetPoint("TOPLEFT", 12, -128 - offset)
+		scroll:SetPoint("BOTTOMRIGHT", -32, 32)
+	end
+	main.LayoutList(SUBTAB_ROW)
 	content = CreateFrame("Frame", nil, scroll)
 	content:SetSize(WIDTH - 46, 1)
 	scroll:SetScrollChild(content)

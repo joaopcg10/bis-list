@@ -159,6 +159,43 @@ function ns.ItemInfo(id)
 	return name, link, quality, icon, bindType
 end
 
+-- Returns name, icon, link for a spell id (enchants are spells); nil until the client knows the spell.
+function ns.SpellInfo(id)
+	local name, icon, link
+	if C_Spell and C_Spell.GetSpellInfo then
+		local ok, info = pcall(C_Spell.GetSpellInfo, id)
+		if ok and type(info) == "table" then name, icon = info.name, info.iconID end
+	elseif type(GetSpellInfo) == "function" then
+		local ok, n, _, i = pcall(GetSpellInfo, id)
+		if ok then name, icon = n, i end
+	end
+	local getLink = (C_Spell and C_Spell.GetSpellLink) or GetSpellLink
+	if type(getLink) == "function" then
+		local ok, l = pcall(getLink, id)
+		if ok and type(l) == "string" then link = l end
+	end
+	return name, icon, link
+end
+
+-- How many of an item the character has, bank included.
+function ns.ItemCount(id)
+	local count = (C_Item and C_Item.GetItemCount) or GetItemCount
+	if type(count) ~= "function" then return 0 end
+	local ok, n = pcall(count, id, true)
+	return (ok and type(n) == "number") and n or 0
+end
+
+-- Enchants cannot be read from gear, so they are ticked off by hand (per character).
+function ns.ExtraKey(group, opt)
+	return group.l .. "|" .. (opt.sp and ("s" .. opt.sp) or ("i" .. opt.i[1]))
+end
+
+function ns.ToggleDone(key)
+	local done = BisListCharDB.done
+	done[key] = (not done[key]) or nil
+	ns.Fire()
+end
+
 function ns.IsBoE(opt)
 	local _, _, _, _, bindType = ns.ItemInfo(opt.i[1])
 	if bindType ~= nil then
@@ -192,6 +229,33 @@ function ns.GetPrice(itemID)
 		if value then return value, source end
 	end
 	return nil
+end
+
+-- Price of a crafting material: auction price, or the vendor price for things like dyes and vials.
+function ns.GetMatPrice(itemID)
+	local price = ns.GetPrice(itemID)
+	if price then return price end
+	if not ns.HasTSM() then return nil end
+	local ok, value = pcall(TSM_API.GetCustomPriceValue, "vendorbuy", "i:" .. itemID)
+	if ok and type(value) == "number" and value > 0 then return value end
+	return nil
+end
+
+-- Cost of an enchant or consumable option: its materials (opt.m) or, for an item, the item itself.
+-- Returns total copper (nil when nothing has a price) and how many materials have no price.
+function ns.OptionCost(opt)
+	if not ns.HasTSM() then return nil, 0 end
+	if not opt.m then
+		if opt.i then return (ns.GetPrice(opt.i[1])), 0 end
+		return nil, 0
+	end
+	local total, missing = 0, 0
+	for _, mat in ipairs(opt.m) do
+		local price = ns.GetMatPrice(mat[1])
+		if price then total = total + price * mat[2] else missing = missing + 1 end
+	end
+	if missing == #opt.m then return nil, missing end
+	return total, missing
 end
 
 function ns.FormatMoney(copper)
@@ -391,6 +455,7 @@ frame:SetScript("OnEvent", function(_, event, arg1)
 		BisListCharDB = BisListCharDB or {}
 		BisListCharDB.have = BisListCharDB.have or {}
 		BisListCharDB.collapsed = BisListCharDB.collapsed or {}
+		BisListCharDB.done = BisListCharDB.done or {}
 	elseif event == "PLAYER_LOGIN" then
 		local _, class = UnitClass("player")
 		ns.playerClass = class
@@ -409,6 +474,7 @@ SlashCmdList["BISLIST"] = function(msg)
 	msg = (msg or ""):lower():match("^%s*(.-)%s*$")
 	if msg == "reset" then
 		BisListCharDB.have = {}
+		BisListCharDB.done = {}
 		BisListCharDB.class, BisListCharDB.spec = nil, nil
 		ns.Fire()
 		Print("selection and manual marks reset.")

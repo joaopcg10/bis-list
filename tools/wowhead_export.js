@@ -8,6 +8,10 @@
 //
 // It captures every table in the guide body that links to items, with the headings above it.
 // tools/build_data.py decides which tables are BiS lists (header Rank | Item | Source).
+//
+// The same script exports an "Enchants & Consumables" guide, e.g.
+//      https://www.wowhead.com/forever/guide/classes/mage/frost/enchants-consumables-pve-dps
+// Move that download (wowhead-extras-<class>-<spec>-<role>.json) into tools/raw/extras/ instead.
 (() => {
   const REF = /(item|npc|zone|quest|spell|object|faction|currency|skill)=(\d+)/;
   const ref = (a) => {
@@ -30,11 +34,26 @@
     return out;
   };
 
+  // Enchants & Consumables guides: enchants link to spells, and a heading only counts until the next
+  // higher one, so headings are tracked in document order.
+  const extras = location.pathname.match(/\/([^/]+)\/([^/]+)\/enchants-consumables-pve-([a-z]+)$/i);
+  const inOrder = new Map();
+  if (extras) {
+    let h = { H2: '', H3: '', H4: '' };
+    for (const el of root.querySelectorAll('h2,h3,h4,table')) {
+      if (el.tagName === 'TABLE') inOrder.set(el, { ...h });
+      else if (el.tagName === 'H2') h = { H2: clean(el), H3: '', H4: '' };
+      else if (el.tagName === 'H3') h = { ...h, H3: clean(el), H4: '' };
+      else h = { ...h, H4: clean(el) };
+    }
+  }
+
   const tables = [];
   for (const table of root.querySelectorAll('table')) {
-    if (!table.querySelector('a[href*="item="]')) continue;
+    if (!table.querySelector(extras ? 'a[href*="item="],a[href*="spell="]' : 'a[href*="item="]')) continue;
+    if (extras && table.querySelector('table')) continue;
     const trs = [...table.querySelectorAll('tr')];
-    const h = headings(table);
+    const h = extras ? inOrder.get(table) : headings(table);
     tables.push({
       h2: h.H2 || '', h3: h.H3 || '', h4: h.H4 || '',
       head: [...trs[0].children].map(clean),
@@ -45,11 +64,15 @@
     });
   }
 
-  const key = location.pathname.replace('/forever/guide/classes/', '');
+  const key = extras
+    ? [extras[1], extras[2], extras[3].toLowerCase()].join('/')
+    : location.pathname.replace('/forever/guide/classes/', '');
   const out = { [key]: { url: location.pathname, title: document.title, at: new Date().toISOString(), tables } };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' }));
-  a.download = 'wowhead-' + key.split('/').slice(0, 2).join('-') + '.json';
+  a.download = extras
+    ? 'wowhead-extras-' + key.split('/').join('-') + '.json'
+    : 'wowhead-' + key.split('/').slice(0, 2).join('-') + '.json';
   document.body.appendChild(a);
   a.click();
   console.log(`Exported ${tables.length} tables from ${key}`);
